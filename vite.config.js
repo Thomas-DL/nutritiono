@@ -1,7 +1,7 @@
-import { defineConfig } from 'vite'
-import tailwindcss from '@tailwindcss/vite';
-import laravel from 'laravel-vite-plugin'
 import { wordpressPlugin, wordpressThemeJson } from '@roots/vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
+import laravel from 'laravel-vite-plugin';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
   base: '/app/themes/sage/public/build/',
@@ -13,6 +13,8 @@ export default defineConfig({
         'resources/js/app.js',
         'resources/css/editor.css',
         'resources/js/editor.js',
+        'resources/css/admin.css',
+        'resources/js/admin.js',
       ],
       refresh: true,
     }),
@@ -35,4 +37,4 @@ export default defineConfig({
       '@images': '/resources/images',
     },
   },
-})
+});

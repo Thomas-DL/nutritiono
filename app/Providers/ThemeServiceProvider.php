@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Admin\Settings;
 use Roots\Acorn\Sage\SageServiceProvider;
 
 class ThemeServiceProvider extends SageServiceProvider
@@ -14,6 +15,8 @@ class ThemeServiceProvider extends SageServiceProvider
     public function register()
     {
         parent::register();
+
+        $this->app->singleton(Settings::class);
     }
 
     /**
@@ -24,5 +27,7 @@ class ThemeServiceProvider extends SageServiceProvider
     public function boot()
     {
         parent::boot();
+
+        $this->app->make(Settings::class);
     }
 }

@@ -1,0 +1,148 @@
+<?php
+
+namespace App\Admin;
+
+class Settings
+{
+    public const OPTION_GROUP = 'nutritiono_theme_settings_group';
+    public const OPTION_NAME = 'nutritiono_theme_settings';
+    public const PAGE_SLUG = 'nutritiono-settings';
+
+    /**
+     * Register admin hooks.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        add_action('admin_menu', [$this, 'registerMenu']);
+        add_action('admin_init', [$this, 'registerSettings']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
+    }
+
+    /**
+     * Register the custom admin menu entry.
+     *
+     * @return void
+     */
+    public function registerMenu()
+    {
+        add_menu_page(
+            __('Nutritiono', 'sage'),
+            __('Nutritiono', 'sage'),
+            'manage_options',
+            self::PAGE_SLUG,
+            [$this, 'renderPage'],
+            'data:image/svg+xml;base64,' . base64_encode('<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M0.609387 13.4375C0.410875 12.8952 0.260006 12.3375 0.158041 11.7708H5.32409C5.34218 11.8186 5.36102 11.8661 5.3806 11.9134C5.61442 12.4779 5.94955 12.9944 6.36908 13.4375H0.609387ZM0.957876 14.2708C1.23525 14.8581 1.56883 15.4162 1.9535 15.9375H10V15C9.34339 15 8.69321 14.8707 8.08658 14.6194C7.84855 14.5208 7.61906 14.4042 7.4 14.2708H0.957876ZM2.92893 17.0711C2.83077 16.9729 2.73475 16.8728 2.64093 16.7708H10L10 18.4375H4.63263C4.01801 18.0465 3.44648 17.5886 2.92893 17.0711ZM6.25144 19.2708C7.44227 19.7523 8.71498 20 10 20V19.2708H6.25144ZM5.08868 10.9375H0.0440415C0.0147476 10.6264 4.37114e-07 10.3136 0 10C-1.06506e-08 9.75634 0.00890449 9.51313 0.0266192 9.27083H5.05345C5.01795 9.51172 5 9.75541 5 10C5 10.3154 5.02983 10.6292 5.08868 10.9375ZM5.25041 8.4375C5.28935 8.31912 5.33277 8.20206 5.3806 8.08658C5.57866 7.60842 5.84943 7.1647 6.18261 6.77083H0.535726C0.350379 7.31406 0.212331 7.8717 0.122825 8.4375H5.25041ZM7.08519 5.9375H0.862381C1.12266 5.35207 1.43812 4.79407 1.80386 4.27083H7.6269L8.08658 5.3806C7.73172 5.52759 7.39582 5.71463 7.08519 5.9375ZM7.6269 4.27083H10V5C9.34339 5 8.69321 5.12933 8.08658 5.3806L7.6269 4.27083ZM10 3.4375V1.77083H4.31838C3.82238 2.11328 3.35717 2.50069 2.92893 2.92893C2.76473 3.09313 2.60653 3.26277 2.45456 3.4375H7.28172H10ZM10 0.937501H5.77258C5.90468 0.875879 6.03824 0.817095 6.17317 0.761205C7.38642 0.258657 8.68678 5.74025e-08 10 0V0.937501Z" fill="currentColor"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M10 2.39587V1.77087H15.6816C15.9628 1.96501 16.2341 2.17359 16.4944 2.39587H10ZM10 4.47921L10 5.00004C10.3419 5.00004 10.6821 5.03511 11.0153 5.10421H18.7196C18.6 4.8912 18.4727 4.68273 18.3379 4.47921H10ZM14.4961 7.81254C14.3905 7.5955 14.2694 7.38664 14.134 7.18754H19.5963C19.6569 7.39417 19.7107 7.60262 19.7578 7.81254H14.4961ZM14.9989 9.89587C14.9996 9.93057 15 9.9653 15 10C15 10.1743 14.9909 10.3482 14.9728 10.5209H19.9864C19.9955 10.3476 20 10.1739 20 10C20 9.96531 19.9998 9.93059 19.9995 9.89587H14.9989ZM13.8174 13.2292C13.9837 13.0326 14.1344 12.8237 14.2683 12.6042H19.655C19.5983 12.8144 19.5347 13.0228 19.4643 13.2292H13.8174ZM10 15.3125H12.2005H18.4722C18.3382 15.5261 18.1962 15.7346 18.0465 15.9375H10V15.3125ZM10 18.0209H15.9721C15.6685 18.247 15.3522 18.4556 15.0249 18.6459H10V18.0209Z" fill="currentColor"/>
+            </svg>
+            '),
+            59
+        );
+    }
+
+    /**
+     * Register settings stored in wp_options.
+     *
+     * @return void
+     */
+    public function registerSettings()
+    {
+        register_setting(
+            self::OPTION_GROUP,
+            self::OPTION_NAME,
+            [
+                'type' => 'array',
+                'default' => [],
+                'sanitize_callback' => [$this, 'sanitizeOptions'],
+            ]
+        );
+    }
+
+    /**
+     * Sanitize settings before saving them.
+     *
+     * @param mixed $options
+     * @return array<string, string>
+     */
+    public function sanitizeOptions($options)
+    {
+        $options = is_array($options) ? $options : [];
+        $current = get_option(self::OPTION_NAME, []);
+        $current = is_array($current) ? $current : [];
+
+        return [
+            'main_logo' => array_key_exists('main_logo', $options)
+                ? esc_url_raw($options['main_logo'])
+                : ($current['main_logo'] ?? ''),
+            'mobile_logo' => array_key_exists('mobile_logo', $options)
+                ? esc_url_raw($options['mobile_logo'])
+                : ($current['mobile_logo'] ?? ''),
+            'default_post_image' => array_key_exists('default_post_image', $options)
+                ? esc_url_raw($options['default_post_image'])
+                : ($current['default_post_image'] ?? ''),
+            'primary_color' => array_key_exists('primary_color', $options)
+                ? (sanitize_hex_color($options['primary_color']) ?: '')
+                : ($current['primary_color'] ?? ''),
+            'secondary_color' => array_key_exists('secondary_color', $options)
+                ? (sanitize_hex_color($options['secondary_color']) ?: '')
+                : ($current['secondary_color'] ?? ''),
+            'social_facebook' => array_key_exists('social_facebook', $options)
+                ? esc_url_raw($options['social_facebook'])
+                : ($current['social_facebook'] ?? ''),
+            'social_instagram' => array_key_exists('social_instagram', $options)
+                ? esc_url_raw($options['social_instagram'])
+                : ($current['social_instagram'] ?? ''),
+            'social_tiktok' => array_key_exists('social_tiktok', $options)
+                ? esc_url_raw($options['social_tiktok'])
+                : ($current['social_tiktok'] ?? ''),
+            'social_youtube' => array_key_exists('social_youtube', $options)
+                ? esc_url_raw($options['social_youtube'])
+                : ($current['social_youtube'] ?? ''),
+            'social_linkedin' => array_key_exists('social_linkedin', $options)
+                ? esc_url_raw($options['social_linkedin'])
+                : ($current['social_linkedin'] ?? ''),
+            'social_pinterest' => array_key_exists('social_pinterest', $options)
+                ? esc_url_raw($options['social_pinterest'])
+                : ($current['social_pinterest'] ?? ''),
+            'social_x' => array_key_exists('social_x', $options)
+                ? esc_url_raw($options['social_x'])
+                : ($current['social_x'] ?? ''),
+        ];
+    }
+
+    /**
+     * Enqueue assets needed by the settings page.
+     *
+     * @param string $hook
+     * @return void
+     */
+    public function enqueueAssets($hook)
+    {
+        if ($hook !== 'toplevel_page_'.self::PAGE_SLUG) {
+            return;
+        }
+
+        wp_enqueue_media();
+    }
+
+    /**
+     * Render the menu page content.
+     *
+     * @return void
+     */
+    public function renderPage()
+    {
+        /**
+         * Render en blade template for the settings page.
+         */
+
+        echo view('admin.settings', [
+            'options' => get_option(self::OPTION_NAME, []),
+            'optionName' => self::OPTION_NAME,
+            'optionGroup' => self::OPTION_GROUP,
+        ])->render();
+
+    }
+}
