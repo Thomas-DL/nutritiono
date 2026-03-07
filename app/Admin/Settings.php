@@ -82,12 +82,6 @@ class Settings
             'default_post_image' => array_key_exists('default_post_image', $options)
                 ? esc_url_raw($options['default_post_image'])
                 : ($current['default_post_image'] ?? ''),
-            'primary_color' => array_key_exists('primary_color', $options)
-                ? (sanitize_hex_color($options['primary_color']) ?: '')
-                : ($current['primary_color'] ?? ''),
-            'secondary_color' => array_key_exists('secondary_color', $options)
-                ? (sanitize_hex_color($options['secondary_color']) ?: '')
-                : ($current['secondary_color'] ?? ''),
             'social_facebook' => array_key_exists('social_facebook', $options)
                 ? esc_url_raw($options['social_facebook'])
                 : ($current['social_facebook'] ?? ''),

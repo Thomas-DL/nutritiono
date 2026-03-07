@@ -19,11 +19,13 @@
             <td>
                 <input id="nutritiono_main_logo" class="regular-text" type="text" name="{{ $optionName }}[main_logo]"
                     value="{{ esc_attr($mainLogo) }}" readonly>
-                <button type="button" class="button js-media-select" data-target="nutritiono_main_logo">Choisir</button>
+                <button type="button" class="button js-media-select"
+                    data-target="nutritiono_main_logo">Choisir</button>
                 <button type="button" class="button-link-delete js-media-clear"
                     data-target="nutritiono_main_logo">Retirer</button>
                 <div style="margin-top: 8px;">
-                    <img id="nutritiono_main_logo_preview" src="{{ esc_url($mainLogo) }}" alt="" style="max-width: 120px;">
+                    <img id="nutritiono_main_logo_preview" src="{{ esc_url($mainLogo) }}" alt=""
+                        style="max-width: 120px;">
                 </div>
             </td>
         </tr>
@@ -48,28 +50,6 @@
 
         <tr>
             <th scope="row">
-                <label for="nutritiono_primary_color">Couleur primaire du theme</label>
-            </th>
-            <td>
-                <input id="nutritiono_primary_color" type="color" name="{{ $optionName }}[primary_color]"
-                    value="{{ esc_attr($primaryColor ?: '#000000') }}">
-                <p class="description">Valeur actuelle : {{ $primaryColor ?: '#000000' }}</p>
-            </td>
-        </tr>
-
-        <tr>
-            <th scope="row">
-                <label for="nutritiono_secondary_color">Couleur secondaire</label>
-            </th>
-            <td>
-                <input id="nutritiono_secondary_color" type="color" name="{{ $optionName }}[secondary_color]"
-                    value="{{ esc_attr($secondaryColor ?: '#ffffff') }}">
-                <p class="description">Valeur actuelle : {{ $secondaryColor ?: '#ffffff' }}</p>
-            </td>
-        </tr>
-
-        <tr>
-            <th scope="row">
                 <label for="nutritiono_default_post_image">Image par defaut des articles</label>
             </th>
             <td>
@@ -80,8 +60,8 @@
                 <button type="button" class="button-link-delete js-media-clear"
                     data-target="nutritiono_default_post_image">Retirer</button>
                 <div style="margin-top: 8px;">
-                    <img id="nutritiono_default_post_image_preview" src="{{ esc_url($defaultPostImage) }}" alt=""
-                        style="max-width: 120px;">
+                    <img id="nutritiono_default_post_image_preview" src="{{ esc_url($defaultPostImage) }}"
+                        alt="" style="max-width: 120px;">
                 </div>
             </td>
         </tr>
