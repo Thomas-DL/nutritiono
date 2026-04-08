@@ -17,22 +17,10 @@
                 Réseaux sociaux
             </button>
 
-            <button x-on:click="selectedTab = 'affiliation'" x-bind:aria-selected="selectedTab === 'affiliation'"
-                x-bind:tabindex="selectedTab === 'affiliation' ? '0' : '-1'"
-                x-bind:class="selectedTab === 'affiliation' ? 'nav-tab nav-tab-active' : 'nav-tab'">
-                Affiliation
-            </button>
-
-            <button x-on:click="selectedTab = 'newsletter'" x-bind:aria-selected="selectedTab === 'newsletter'"
-                x-bind:tabindex="selectedTab === 'newsletter' ? '0' : '-1'"
-                x-bind:class="selectedTab === 'newsletter' ? 'nav-tab nav-tab-active' : 'nav-tab'">
-                Newsletter
-            </button>
-
-            <button x-on:click="selectedTab = 'ctas'" x-bind:aria-selected="selectedTab === 'ctas'"
-                x-bind:tabindex="selectedTab === 'ctas' ? '0' : '-1'"
-                x-bind:class="selectedTab === 'ctas' ? 'nav-tab nav-tab-active' : 'nav-tab'">
-                CTAs
+            <button x-on:click="selectedTab = 'blog'" x-bind:aria-selected="selectedTab === 'blog'"
+                x-bind:tabindex="selectedTab === 'blog' ? '0' : '-1'"
+                x-bind:class="selectedTab === 'blog' ? 'nav-tab nav-tab-active' : 'nav-tab'">
+                Blog
             </button>
         </nav>
 
@@ -48,21 +36,9 @@
             </div>
         </template>
 
-        <template x-if="selectedTab === 'affiliation'">
+        <template x-if="selectedTab === 'blog'">
             <div>
-                @include('admin.partials.affiliation')
-            </div>
-        </template>
-
-        <template x-if="selectedTab === 'newsletter'">
-            <div>
-                @include('admin.partials.newsletter')
-            </div>
-        </template>
-
-        <template x-if="selectedTab === 'ctas'">
-            <div>
-                @include('admin.partials.calls-to-action')
+                @include('admin.partials.blog')
             </div>
         </template>
 

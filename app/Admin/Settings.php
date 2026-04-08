@@ -28,8 +28,8 @@ class Settings
     public function registerMenu()
     {
         add_menu_page(
-            __('Nutritiono', 'sage'),
-            __('Nutritiono', 'sage'),
+            __('Nutritiono', 'nutritiono'),
+            __('Nutritiono', 'nutritiono'),
             'manage_options',
             self::PAGE_SLUG,
             [$this, 'renderPage'],
@@ -64,7 +64,7 @@ class Settings
      * Sanitize settings before saving them.
      *
      * @param mixed $options
-     * @return array<string, string>
+     * @return array<string, string|int>
      */
     public function sanitizeOptions($options)
     {
@@ -103,6 +103,12 @@ class Settings
             'social_x' => array_key_exists('social_x', $options)
                 ? esc_url_raw($options['social_x'])
                 : ($current['social_x'] ?? ''),
+            'featured_post_1' => array_key_exists('featured_post_1', $options)
+                ? absint($options['featured_post_1'])
+                : ($current['featured_post_1'] ?? 0),
+            'featured_post_2' => array_key_exists('featured_post_2', $options)
+                ? absint($options['featured_post_2'])
+                : ($current['featured_post_2'] ?? 0),
         ];
     }
 

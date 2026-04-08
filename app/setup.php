@@ -24,14 +24,17 @@ add_filter('block_editor_settings_all', function ($settings) {
 });
 
 /**
- * Inject styles into the admin area.
+ * Inject styles and scripts into the admin area.
  *
  * @return void
  */
 add_action('admin_enqueue_scripts', function () {
-
     $style = Vite::asset('resources/css/admin.css');
     wp_enqueue_style('nutritiono-admin', $style, [], null);
+
+    echo Vite::withEntryPoints([
+        'resources/js/admin.js',
+    ])->toHtml();
 });
 
 /**
@@ -54,18 +57,6 @@ add_filter('admin_head', function () {
 
     echo Vite::withEntryPoints([
         'resources/js/editor.js',
-    ])->toHtml();
-});
-
-/**
- * Inject scripts into the admin area.
- *
- * @return void
- */
-add_action('admin_enqueue_scripts', function () {
-
-    echo Vite::withEntryPoints([
-        'resources/js/admin.js',
     ])->toHtml();
 });
 
@@ -99,7 +90,8 @@ add_action('after_setup_theme', function () {
      * @link https://developer.wordpress.org/reference/functions/register_nav_menus/
      */
     register_nav_menus([
-        'primary_navigation' => __('Primary Navigation', 'sage'),
+        'primary_navigation' => __('Primary Navigation', 'nutritiono'),
+        'secondary_navigation' => __('Secondary Navigation', 'nutritiono'),
     ]);
 
     /**
@@ -167,12 +159,12 @@ add_action('widgets_init', function () {
     ];
 
     register_sidebar([
-        'name' => __('Primary', 'sage'),
+        'name' => __('Primary', 'nutritiono'),
         'id' => 'sidebar-primary',
     ] + $config);
 
     register_sidebar([
-        'name' => __('Footer', 'sage'),
+        'name' => __('Footer', 'nutritiono'),
         'id' => 'sidebar-footer',
     ] + $config);
 });

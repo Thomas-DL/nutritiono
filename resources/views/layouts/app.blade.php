@@ -10,15 +10,15 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body @php(body_class())>
+<body @php(body_class('bg-white'))>
     @php(wp_body_open())
 
     <div id="app">
         <a class="sr-only focus:not-sr-only" href="#main">
-            {{ __('Skip to content', 'sage') }}
+            {{ __('Skip to content', 'nutritiono') }}
         </a>
 
-        @include('sections.header')
+        @include('layouts.navigation.header')
 
         <main id="main" class="main">
             @yield('content')
@@ -30,7 +30,7 @@
             </aside>
         @endif
 
-        @include('sections.footer')
+        @include('layouts.navigation.footer')
     </div>
 
     @php(do_action('get_footer'))

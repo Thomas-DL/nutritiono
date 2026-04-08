@@ -4,7 +4,7 @@ import laravel from 'laravel-vite-plugin';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/app/themes/sage/public/build/',
+  base: '/app/themes/nutritiono/public/build/',
   plugins: [
     tailwindcss(),
     laravel({
