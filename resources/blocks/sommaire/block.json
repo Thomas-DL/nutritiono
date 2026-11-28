@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nutritiono/sommaire",
+  "title": "Sommaire",
+  "category": "text",
+  "icon": "list-view",
+  "description": "Génère automatiquement un sommaire à partir des titres H2, H3 et H4 de l'article.",
+  "keywords": ["sommaire", "table des matières", "toc", "navigation"],
+  "supports": {
+    "html": false,
+    "multiple": false
+  },
+  "textdomain": "nutritiono"
+}

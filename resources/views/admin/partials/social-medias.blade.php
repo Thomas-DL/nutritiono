@@ -3,6 +3,18 @@
 
     <h2>Réseaux sociaux</h2>
 
+    @php
+        $socialNetworks = [
+            ['key' => 'social_facebook',  'label' => 'Facebook',      'description' => 'Lien vers votre page Facebook',       'placeholder' => 'https://facebook.com/...'],
+            ['key' => 'social_instagram', 'label' => 'Instagram',     'description' => 'Lien vers votre compte Instagram',     'placeholder' => 'https://instagram.com/...'],
+            ['key' => 'social_tiktok',    'label' => 'TikTok',        'description' => 'Lien vers votre compte TikTok',        'placeholder' => 'https://www.tiktok.com/@...'],
+            ['key' => 'social_youtube',   'label' => 'YouTube',       'description' => 'Lien vers votre chaîne YouTube',       'placeholder' => 'https://youtube.com/...'],
+            ['key' => 'social_linkedin',  'label' => 'LinkedIn',      'description' => 'Lien vers votre profil LinkedIn',      'placeholder' => 'https://linkedin.com/in/...'],
+            ['key' => 'social_pinterest', 'label' => 'Pinterest',     'description' => 'Lien vers votre compte Pinterest',     'placeholder' => 'https://pinterest.com/...'],
+            ['key' => 'social_x',         'label' => 'X (Twitter)',   'description' => 'Lien vers votre compte X (Twitter)',   'placeholder' => 'https://x.com/...'],
+        ];
+    @endphp
+
     <table class="form-table" role="presentation">
         @foreach ($socialNetworks as $network)
             <x-admin-text-input

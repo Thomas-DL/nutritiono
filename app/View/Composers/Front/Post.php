@@ -1,7 +1,8 @@
 <?php
 
-namespace App\View\Composers;
+namespace App\View\Composers\Front;
 
+use App\Support\ReadingTime;
 use Roots\Acorn\View\Composer;
 
 class Post extends Composer
@@ -51,6 +52,19 @@ class Post extends Composer
         }
 
         return get_the_title();
+    }
+
+    /**
+     * Estimate reading time based on word count (200 wpm average).
+     */
+    public function readingTime(): string
+    {
+        $minutes = ReadingTime::minutes(get_the_content());
+
+        return sprintf(
+            _n('%d min de lecture', '%d min de lecture', $minutes, 'nutritiono'),
+            $minutes
+        );
     }
 
     /**

@@ -31,7 +31,43 @@
     },
     "typography": {
       "defaultFontSizes": false,
-      "customFontSize": true
+      "customFontSize": false,
+      "fontSizes": [
+        { "name": "Small", "slug": "small", "size": "0.875rem" },
+        { "name": "Base", "slug": "base", "size": "1rem" },
+        { "name": "Large", "slug": "large", "size": "1.125rem" },
+        { "name": "XL", "slug": "xl", "size": "1.25rem" },
+        { "name": "2XL", "slug": "2xl", "size": "1.5rem" },
+        { "name": "3XL", "slug": "3xl", "size": "1.875rem" },
+        { "name": "4XL", "slug": "4xl", "size": "2.25rem" },
+        { "name": "5XL", "slug": "5xl", "size": "3rem" }
+      ],
+      "fontFamilies": [
+        {
+          "name": "Inter",
+          "slug": "inter",
+          "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif"
+        },
+        {
+          "name": "Spline Sans",
+          "slug": "spline-sans",
+          "fontFamily": "'Spline Sans', ui-sans-serif, sans-serif"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--inter)",
+      "fontSize": "1rem"
+    },
+    "elements": {
+      "h1": { "typography": { "fontFamily": "var(--wp--preset--font-family--spline-sans)" } },
+      "h2": { "typography": { "fontFamily": "var(--wp--preset--font-family--spline-sans)" } },
+      "h3": { "typography": { "fontFamily": "var(--wp--preset--font-family--spline-sans)" } },
+      "h4": { "typography": { "fontFamily": "var(--wp--preset--font-family--spline-sans)" } },
+      "h5": { "typography": { "fontFamily": "var(--wp--preset--font-family--spline-sans)" } },
+      "h6": { "typography": { "fontFamily": "var(--wp--preset--font-family--spline-sans)" } }
     }
   }
 }

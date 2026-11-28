@@ -24,20 +24,6 @@ add_filter('block_editor_settings_all', function ($settings) {
 });
 
 /**
- * Inject styles and scripts into the admin area.
- *
- * @return void
- */
-add_action('admin_enqueue_scripts', function () {
-    $style = Vite::asset('resources/css/admin.css');
-    wp_enqueue_style('nutritiono-admin', $style, [], null);
-
-    echo Vite::withEntryPoints([
-        'resources/js/admin.js',
-    ])->toHtml();
-});
-
-/**
  * Inject scripts into the block editor.
  *
  * @return void

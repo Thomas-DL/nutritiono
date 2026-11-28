@@ -1,4 +1,4 @@
-<article @php(post_class())>
+<article class="{{ implode(' ', get_post_class()) }}">
   <header>
     <h2 class="entry-title">
       <a href="{{ get_permalink() }}">

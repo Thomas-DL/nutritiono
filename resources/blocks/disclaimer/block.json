@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nutritiono/disclaimer",
+  "title": "Disclaimer",
+  "category": "text",
+  "icon": "warning",
+  "description": "Avertissement indiquant que l'auteur n'est pas un professionnel de santé.",
+  "keywords": ["disclaimer", "avertissement", "santé", "conseil"],
+  "supports": {
+    "html": false,
+    "multiple": false
+  },
+  "textdomain": "nutritiono"
+}

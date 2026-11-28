@@ -1,12 +1,14 @@
 <?php
 
-namespace App\View\Composers;
+namespace App\View\Composers\Front;
 
-use App\Admin\Settings;
+use App\View\Concerns\HasThemeOptions;
 use Roots\Acorn\View\Composer;
 
 class Header extends Composer
 {
+    use HasThemeOptions;
+
     /**
      * List of views served by this composer.
      *
@@ -52,17 +54,10 @@ class Header extends Composer
      */
     public function featuredPosts(): array
     {
-        $options = get_option(Settings::OPTION_NAME, []);
-        $ids = [];
-
-        if (is_array($options)) {
-            if (!empty($options['featured_post_1'])) {
-                $ids[] = absint($options['featured_post_1']);
-            }
-            if (!empty($options['featured_post_2'])) {
-                $ids[] = absint($options['featured_post_2']);
-            }
-        }
+        $ids = array_values(array_filter([
+            absint($this->option('featured_post_1', 0)),
+            absint($this->option('featured_post_2', 0)),
+        ]));
 
         if (empty($ids)) {
             return [];

@@ -1,4 +1,4 @@
-@props(['posts', 'selected' => [], 'name'])
+@props(['posts', 'selected' => [], 'name', 'fieldPrefix' => 'featured_post_'])
 
 @php
     $postsData = array_map(
@@ -42,8 +42,8 @@
     }
 }" @click.outside="open = false" class="w-[480px]">
     {{-- Hidden inputs --}}
-    <input type="hidden" name="{{ $name }}[featured_post_1]" :value="selectedIds[0] ?? ''">
-    <input type="hidden" name="{{ $name }}[featured_post_2]" :value="selectedIds[1] ?? ''">
+    <input type="hidden" name="{{ $name }}[{{ $fieldPrefix }}1]" :value="selectedIds[0] ?? ''">
+    <input type="hidden" name="{{ $name }}[{{ $fieldPrefix }}2]" :value="selectedIds[1] ?? ''">
 
     {{-- Search input --}}
     <div class="relative">

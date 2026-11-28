@@ -1,12 +1,14 @@
 <?php
 
-namespace App\View\Composers;
+namespace App\View\Composers\Front;
 
-use App\Admin\Settings;
+use App\View\Concerns\HasThemeOptions;
 use Roots\Acorn\View\Composer;
 
 class Footer extends Composer
 {
+    use HasThemeOptions;
+
     /**
      * List of views served by this composer.
      *
@@ -25,24 +27,21 @@ class Footer extends Composer
      */
     public function socialLinks(): array
     {
-        $options = get_option(Settings::OPTION_NAME, []);
-        $options = is_array($options) ? $options : [];
-
         $networks = [
-            'social_facebook'  => ['icon' => 'facebook',  'label' => 'Facebook'],
-            'social_instagram' => ['icon' => 'instagram', 'label' => 'Instagram'],
-            'social_tiktok'    => ['icon' => 'tiktok',    'label' => 'TikTok'],
-            'social_youtube'   => ['icon' => 'youtube',   'label' => 'YouTube'],
-            'social_linkedin'  => ['icon' => 'linkedin',  'label' => 'LinkedIn'],
-            'social_pinterest' => ['icon' => 'pinterest', 'label' => 'Pinterest'],
-            'social_x'         => ['icon' => 'x-twitter', 'label' => 'X (Twitter)'],
+            'social_facebook'  => ['icon' => 'facebook',   'label' => 'Facebook'],
+            'social_instagram' => ['icon' => 'instagram',  'label' => 'Instagram'],
+            'social_tiktok'    => ['icon' => 'tiktok',     'label' => 'TikTok'],
+            'social_youtube'   => ['icon' => 'youtube',    'label' => 'YouTube'],
+            'social_linkedin'  => ['icon' => 'linkedin',   'label' => 'LinkedIn'],
+            'social_pinterest' => ['icon' => 'pinterest',  'label' => 'Pinterest'],
+            'social_x'         => ['icon' => 'x-twitter',  'label' => 'X (Twitter)'],
         ];
 
         $links = [];
 
         foreach ($networks as $key => $meta) {
-            $url = $options[$key] ?? '';
-            if (!empty($url)) {
+            $url = $this->option($key);
+            if (! empty($url)) {
                 $links[] = [
                     'icon'  => $meta['icon'],
                     'label' => $meta['label'],

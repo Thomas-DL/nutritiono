@@ -1,0 +1,15 @@
+/** WP BLOCK CODE **/
+
+.wp-block-code {
+  margin-bottom: 1rem;
+  padding: 2em;
+  background-color: #374151;
+  color: #f9f9f9;
+  border-radius: 1rem;
+  -webkit-border-radius: 1rem;
+  -moz-border-radius: 1rem;
+  -ms-border-radius: 1rem;
+  -o-border-radius: 1rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.875rem;
+}

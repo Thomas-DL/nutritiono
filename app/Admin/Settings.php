@@ -2,6 +2,8 @@
 
 namespace App\Admin;
 
+use Illuminate\Support\Facades\Vite;
+
 class Settings
 {
     public const OPTION_GROUP = 'nutritiono_theme_settings_group';
@@ -72,44 +74,92 @@ class Settings
         $current = get_option(self::OPTION_NAME, []);
         $current = is_array($current) ? $current : [];
 
-        return [
-            'main_logo' => array_key_exists('main_logo', $options)
-                ? esc_url_raw($options['main_logo'])
-                : ($current['main_logo'] ?? ''),
-            'mobile_logo' => array_key_exists('mobile_logo', $options)
-                ? esc_url_raw($options['mobile_logo'])
-                : ($current['mobile_logo'] ?? ''),
-            'default_post_image' => array_key_exists('default_post_image', $options)
-                ? esc_url_raw($options['default_post_image'])
-                : ($current['default_post_image'] ?? ''),
-            'social_facebook' => array_key_exists('social_facebook', $options)
-                ? esc_url_raw($options['social_facebook'])
-                : ($current['social_facebook'] ?? ''),
-            'social_instagram' => array_key_exists('social_instagram', $options)
-                ? esc_url_raw($options['social_instagram'])
-                : ($current['social_instagram'] ?? ''),
-            'social_tiktok' => array_key_exists('social_tiktok', $options)
-                ? esc_url_raw($options['social_tiktok'])
-                : ($current['social_tiktok'] ?? ''),
-            'social_youtube' => array_key_exists('social_youtube', $options)
-                ? esc_url_raw($options['social_youtube'])
-                : ($current['social_youtube'] ?? ''),
-            'social_linkedin' => array_key_exists('social_linkedin', $options)
-                ? esc_url_raw($options['social_linkedin'])
-                : ($current['social_linkedin'] ?? ''),
-            'social_pinterest' => array_key_exists('social_pinterest', $options)
-                ? esc_url_raw($options['social_pinterest'])
-                : ($current['social_pinterest'] ?? ''),
-            'social_x' => array_key_exists('social_x', $options)
-                ? esc_url_raw($options['social_x'])
-                : ($current['social_x'] ?? ''),
-            'featured_post_1' => array_key_exists('featured_post_1', $options)
-                ? absint($options['featured_post_1'])
-                : ($current['featured_post_1'] ?? 0),
-            'featured_post_2' => array_key_exists('featured_post_2', $options)
-                ? absint($options['featured_post_2'])
-                : ($current['featured_post_2'] ?? 0),
+        $sanitized = array_merge(
+            $this->sanitizeStaticOptions($options, $current),
+            $this->sanitizeCategoryOptions($options, $current)
+        );
+
+        return $sanitized;
+    }
+
+    /**
+     * Sanitize all static (non-dynamic) option fields.
+     *
+     * @param array<string, mixed> $options
+     * @param array<string, mixed> $current
+     * @return array<string, string|int>
+     */
+    private function sanitizeStaticOptions(array $options, array $current): array
+    {
+        $urls = [
+            'main_logo', 'mobile_logo', 'default_post_image',
+            'social_facebook', 'social_instagram', 'social_tiktok',
+            'social_youtube', 'social_linkedin', 'social_pinterest', 'social_x',
         ];
+
+        $sanitized = [];
+
+        foreach ($urls as $key) {
+            $sanitized[$key] = array_key_exists($key, $options)
+                ? esc_url_raw($options[$key])
+                : ($current[$key] ?? '');
+        }
+
+        $sanitized['featured_post_1'] = array_key_exists('featured_post_1', $options)
+            ? absint($options['featured_post_1'])
+            : ($current['featured_post_1'] ?? 0);
+
+        $sanitized['featured_post_2'] = array_key_exists('featured_post_2', $options)
+            ? absint($options['featured_post_2'])
+            : ($current['featured_post_2'] ?? 0);
+
+        $sanitized['blog_page_title'] = array_key_exists('blog_page_title', $options)
+            ? sanitize_text_field($options['blog_page_title'])
+            : ($current['blog_page_title'] ?? '');
+
+        $sanitized['blog_page_description'] = array_key_exists('blog_page_description', $options)
+            ? sanitize_textarea_field($options['blog_page_description'])
+            : ($current['blog_page_description'] ?? '');
+
+        return $sanitized;
+    }
+
+    /**
+     * Sanitize per-category option fields (dynamic keys based on existing categories).
+     *
+     * @param array<string, mixed> $options
+     * @param array<string, mixed> $current
+     * @return array<string, string|int>
+     */
+    private function sanitizeCategoryOptions(array $options, array $current): array
+    {
+        $sanitized = [];
+
+        foreach (get_categories(['hide_empty' => false]) as $cat) {
+            $id = $cat->term_id;
+
+            $titleKey = "category_{$id}_title";
+            $sanitized[$titleKey] = array_key_exists($titleKey, $options)
+                ? sanitize_text_field($options[$titleKey])
+                : ($current[$titleKey] ?? '');
+
+            $descKey = "category_{$id}_description";
+            $sanitized[$descKey] = array_key_exists($descKey, $options)
+                ? sanitize_textarea_field($options[$descKey])
+                : ($current[$descKey] ?? '');
+
+            $fp1Key = "category_{$id}_featured_post_1";
+            $sanitized[$fp1Key] = array_key_exists($fp1Key, $options)
+                ? absint($options[$fp1Key])
+                : ($current[$fp1Key] ?? 0);
+
+            $fp2Key = "category_{$id}_featured_post_2";
+            $sanitized[$fp2Key] = array_key_exists($fp2Key, $options)
+                ? absint($options[$fp2Key])
+                : ($current[$fp2Key] ?? 0);
+        }
+
+        return $sanitized;
     }
 
     /**
@@ -125,6 +175,14 @@ class Settings
         }
 
         wp_enqueue_media();
+
+        // Theme admin assets (Tailwind + Alpine) are scoped to this page only,
+        // so they never interfere with the rest of wp-admin or other plugins.
+        wp_enqueue_style('nutritiono-admin', Vite::asset('resources/css/admin.css'), [], null);
+
+        echo Vite::withEntryPoints([
+            'resources/js/admin.js',
+        ])->toHtml();
     }
 
     /**

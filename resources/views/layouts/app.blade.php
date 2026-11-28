@@ -13,6 +13,7 @@
 <body @php(body_class('bg-white'))>
     @php(wp_body_open())
 
+
     <div id="app">
         <a class="sr-only focus:not-sr-only" href="#main">
             {{ __('Skip to content', 'nutritiono') }}
@@ -21,6 +22,9 @@
         @include('layouts.navigation.header')
 
         <main id="main" class="main">
+            <div class="mx-auto max-w-7xl px-6 pt-6 lg:px-8">
+                <x-breadcrumbs />
+            </div>
             @yield('content')
         </main>
 

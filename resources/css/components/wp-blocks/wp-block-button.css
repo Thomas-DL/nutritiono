@@ -1,0 +1,44 @@
+/** WP BLOCK BUTTON **/
+
+.wp-block-button {
+  margin-bottom: 1rem;
+  text-align: center;
+
+  .wp-block-button__link {
+    background-color: --theme(--color-primary);
+    padding: 0.5em 1em;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    -webkit-border-radius: 0.25rem;
+    -moz-border-radius: 0.25rem;
+    -ms-border-radius: 0.25rem;
+    -o-border-radius: 0.25rem;
+  }
+
+  &.is-style-fill {
+    .wp-block-button__link {
+      background-color: --theme(--color-primary);
+      padding: 0.5em 1em;
+      font-size: 1rem;
+      border-radius: 0.25rem;
+      -webkit-border-radius: 0.25rem;
+      -moz-border-radius: 0.25rem;
+      -ms-border-radius: 0.25rem;
+      -o-border-radius: 0.25rem;
+    }
+  }
+
+  &.is-style-outline {
+    .wp-block-button__link {
+      background-color: transparent;
+      border: 2px solid #4f46e5;
+      padding: 0.5em 1em;
+      font-size: 1rem;
+      border-radius: 0.25rem;
+      -webkit-border-radius: 0.25rem;
+      -moz-border-radius: 0.25rem;
+      -ms-border-radius: 0.25rem;
+      -o-border-radius: 0.25rem;
+    }
+  }
+}

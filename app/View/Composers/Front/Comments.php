@@ -1,6 +1,6 @@
 <?php
 
-namespace App\View\Composers;
+namespace App\View\Composers\Front;
 
 use Roots\Acorn\View\Composer;
 
