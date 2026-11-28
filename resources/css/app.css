@@ -1,6 +1,6 @@
 @import 'tailwindcss' theme(static);
-@plugin "@tailwindcss/typography";
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spline+Sans:wght@400;500;600;700&display=swap');
+@plugin "@tailwindcss/typography";
 
 @source "../views/**/*.blade.php";
 @source "../../app/**/*.php";
@@ -30,15 +30,24 @@
   --tw-prose-td-borders: #f3f4f6;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-sans);
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
 }
 
-.prose :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-prose"] *)) {
+.prose :where(h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'] *)) {
   font-family: var(--font-display);
 }
 

@@ -45,7 +45,7 @@ class Blog extends Composer
     }
 
     /**
-     * Retrieve the currently saved global featured post IDs (max 2).
+     * Retrieve the currently saved global featured post ID (single post, home page).
      *
      * @return int[]
      */
@@ -53,7 +53,6 @@ class Blog extends Composer
     {
         return array_values(array_filter([
             absint($this->option('featured_post_1', 0)),
-            absint($this->option('featured_post_2', 0)),
         ]));
     }
 

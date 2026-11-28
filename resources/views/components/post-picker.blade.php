@@ -1,4 +1,4 @@
-@props(['posts', 'selected' => [], 'name', 'fieldPrefix' => 'featured_post_'])
+@props(['posts', 'selected' => [], 'name', 'fieldPrefix' => 'featured_post_', 'max' => 2])
 
 @php
     $postsData = array_map(
@@ -15,7 +15,8 @@
 
 <div x-data="{
     posts: {{ json_encode($postsData, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) }},
-    selectedIds: {{ json_encode(array_values($selected)) }},
+    selectedIds: {{ json_encode(array_slice(array_values($selected), 0, (int) $max)) }},
+    max: {{ (int) $max }},
     search: '',
     open: false,
     get filteredPosts() {
@@ -31,7 +32,7 @@
             .filter(Boolean);
     },
     select(id) {
-        if (this.selectedIds.length < 2 && !this.selectedIds.includes(id)) {
+        if (this.selectedIds.length < this.max && !this.selectedIds.includes(id)) {
             this.selectedIds.push(id);
             this.search = '';
             this.open = false;
@@ -42,13 +43,14 @@
     }
 }" @click.outside="open = false" class="w-[480px]">
     {{-- Hidden inputs --}}
-    <input type="hidden" name="{{ $name }}[{{ $fieldPrefix }}1]" :value="selectedIds[0] ?? ''">
-    <input type="hidden" name="{{ $name }}[{{ $fieldPrefix }}2]" :value="selectedIds[1] ?? ''">
+    @for ($i = 1; $i <= (int) $max; $i++)
+        <input type="hidden" name="{{ $name }}[{{ $fieldPrefix }}{{ $i }}]" :value="selectedIds[{{ $i - 1 }}] ?? ''">
+    @endfor
 
     {{-- Search input --}}
     <div class="relative">
         <div class="flex items-center gap-2 border rounded-lg px-3 py-2.5 bg-white transition-all"
-            :class="selectedIds.length >= 2 ?
+            :class="selectedIds.length >= max ?
                 'border-gray-200 bg-gray-50 opacity-60 cursor-not-allowed' :
                 'border-gray-300 focus-within:ring-2 focus-within:ring-primary focus-within:border-primary'">
 
@@ -58,12 +60,12 @@
                     d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 15.803a7.5 7.5 0 0 0 10.607 0Z" />
             </svg>
 
-            <input type="text" x-model="search" @focus="if (selectedIds.length < 2) open = true" @input="open = true"
-                :disabled="selectedIds.length >= 2"
-                :placeholder="selectedIds.length >= 2 ? '2 articles sélectionnés' : 'Rechercher un article par titre…'"
+            <input type="text" x-model="search" @focus="if (selectedIds.length < max) open = true" @input="open = true"
+                :disabled="selectedIds.length >= max"
+                :placeholder="selectedIds.length >= max ? (max === 1 ? '1 article sélectionné' : max + ' articles sélectionnés') : 'Rechercher un article par titre…'"
                 class="flex-1 text-sm outline-none bg-transparent placeholder:text-gray-400 disabled:cursor-not-allowed">
 
-            <span x-text="selectedIds.length + '/2'" class="text-xs text-gray-400 flex-shrink-0 tabular-nums"></span>
+            <span x-text="selectedIds.length + '/' + max" class="text-xs text-gray-400 flex-shrink-0 tabular-nums"></span>
         </div>
 
         {{-- Dropdown --}}

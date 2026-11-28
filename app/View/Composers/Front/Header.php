@@ -48,7 +48,7 @@ class Header extends Composer
     }
 
     /**
-     * Retrieve featured posts from theme settings.
+     * Retrieve the featured post from theme settings (single post).
      *
      * @return array<int, array<string, mixed>>
      */
@@ -56,7 +56,6 @@ class Header extends Composer
     {
         $ids = array_values(array_filter([
             absint($this->option('featured_post_1', 0)),
-            absint($this->option('featured_post_2', 0)),
         ]));
 
         if (empty($ids)) {

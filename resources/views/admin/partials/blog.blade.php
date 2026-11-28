@@ -15,13 +15,13 @@
     <table class="form-table" role="presentation">
         <tr class="form-field">
             <th scope="row">
-                <label>{{ __('Articles à la une', 'nutritiono') }}</label>
+                <label>{{ __('Article à la une', 'nutritiono') }}</label>
                 <p class="description">
-                    {{ __('Sélectionnez jusqu\'à 2 articles à mettre en avant sur la page d\'accueil.', 'nutritiono') }}
+                    {{ __('Sélectionnez l\'article à mettre en avant sur la page d\'accueil.', 'nutritiono') }}
                 </p>
             </th>
             <td>
-                <x-post-picker :posts="$availablePosts()" :selected="$featuredPostIds()" :name="$optionName" />
+                <x-post-picker :posts="$availablePosts()" :selected="$featuredPostIds()" :name="$optionName" :max="1" />
             </td>
         </tr>
         <tr class="form-field">
