@@ -1,7 +1,10 @@
 {{-- Bloc « Temps de la recette » (App\Blocks\Recipe\Times) --}}
 <section class="not-prose my-8 rounded-2xl bg-black/1 border border-black/10 p-6">
     <div class="flex items-baseline justify-between gap-4">
-        <h2 class="font-display text-xl font-semibold text-black">{{ __('Temps', 'nutritiono') }}</h2>
+        <h2 class="flex items-center gap-2.5 font-display text-xl font-semibold text-black">
+            <x-fas-mortar-pestle class="size-5 text-primary" aria-hidden="true" />
+            {{ __('Préparation', 'nutritiono') }}
+        </h2>
         <p class="text-sm text-black/60">
             {{ __('Total', 'nutritiono') }} <span class="font-semibold text-black">{{ $total }}</span>
         </p>
