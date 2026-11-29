@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nutritiono/recipe-summary",
+  "title": "Résumé de la recette",
+  "category": "nutritiono-recipe",
+  "icon": "clock",
+  "description": "Temps total, niveau de difficulté et budget de la recette.",
+  "keywords": ["recette", "temps", "difficulté", "budget", "coût"],
+  "attributes": {
+    "totalTime": { "type": "number", "default": 0 },
+    "difficulty": { "type": "string", "enum": ["tres-facile", "facile", "moyen", "difficile"], "default": "facile" },
+    "budget": { "type": "string", "enum": ["bon-marche", "moyen", "assez-cher"], "default": "bon-marche" }
+  },
+  "supports": { "html": false, "multiple": false },
+  "textdomain": "nutritiono"
+}

@@ -1,4 +1,5 @@
 import domReady from '@wordpress/dom-ready';
+import './blocks/recipe.js';
 
 domReady(() => {
     const { registerBlockType } = wp.blocks;

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nutritiono/recipe-times",
+  "title": "Temps de la recette",
+  "category": "nutritiono-recipe",
+  "icon": "backup",
+  "description": "Temps de préparation, de repos et de cuisson (en minutes).",
+  "keywords": ["recette", "temps", "préparation", "repos", "cuisson"],
+  "attributes": {
+    "prepTime": { "type": "number", "default": 0 },
+    "restTime": { "type": "number", "default": 0 },
+    "cookTime": { "type": "number", "default": 0 }
+  },
+  "supports": { "html": false, "multiple": false },
+  "textdomain": "nutritiono"
+}

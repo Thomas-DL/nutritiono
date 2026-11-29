@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nutritiono/recipe-utensils",
+  "title": "Ustensiles",
+  "category": "nutritiono-recipe",
+  "icon": "admin-tools",
+  "description": "Liste des ustensiles nécessaires à la recette.",
+  "keywords": ["recette", "ustensiles", "matériel", "outils"],
+  "attributes": {
+    "items": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": { "name": { "type": "string" } }
+      }
+    }
+  },
+  "supports": { "html": false, "multiple": false },
+  "textdomain": "nutritiono"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nutritiono/recipe-ingredients",
+  "title": "Ingrédients",
+  "category": "nutritiono-recipe",
+  "icon": "carrot",
+  "description": "Liste des ingrédients et nombre de personnes. Les quantités s'adaptent quand le visiteur change le nombre de personnes.",
+  "keywords": ["recette", "ingrédients", "personnes", "portions", "quantités"],
+  "attributes": {
+    "servings": { "type": "number", "default": 4 },
+    "servingsLabel": { "type": "string", "default": "personnes" },
+    "items": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "quantity": { "type": "string" },
+          "unit": { "type": "string" },
+          "name": { "type": "string" }
+        }
+      }
+    }
+  },
+  "supports": { "html": false, "multiple": false },
+  "textdomain": "nutritiono"
+}
