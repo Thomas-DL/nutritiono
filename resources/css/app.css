@@ -15,6 +15,15 @@
   --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Spline Sans', ui-sans-serif, sans-serif;
 
+  /* Étiquette « Valeurs Nutritiono » de la page À propos */
+  --animate-label-pop: label-pop 0.6s ease-out both;
+  @keyframes label-pop {
+    from {
+      transform: rotate(-5deg) translateY(16px);
+      opacity: 0;
+    }
+  }
+
   --tw-prose-body: var(--color-black);
   --tw-prose-headings: var(--color-black);
   --tw-prose-links: var(--color-primary);

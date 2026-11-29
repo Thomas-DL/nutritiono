@@ -26,5 +26,24 @@
         </tr>
     </table>
 
+    <h2>{{ __('Page 404', 'nutritiono') }}</h2>
+
+    <table class="form-table" role="presentation">
+        <tr class="form-field">
+            <th scope="row">
+                <label for="nutritiono_not_found_background">{{ __('Image de fond', 'nutritiono') }}</label>
+            </th>
+            <td>
+                <x-admin-image-select id="nutritiono_not_found_background"
+                    :name="$optionName . '[not_found_background]'" :value="$options['not_found_background'] ?? ''"
+                    :label="__('Choisir l\'image de fond de la page 404', 'nutritiono')"
+                    :alt="__('Aperçu de l\'image de fond de la page 404', 'nutritiono')" />
+                <p class="description">
+                    {{ __('Affichée derrière le message d\'erreur. Un voile sombre est appliqué pour garder le texte lisible.', 'nutritiono') }}
+                </p>
+            </td>
+        </tr>
+    </table>
+
     @php submit_button(__('Enregistrer', 'nutritiono')); @endphp
 </form>

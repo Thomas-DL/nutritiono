@@ -2,6 +2,7 @@
 
 namespace App\View\Composers\Front;
 
+use App\Support\RecipeFilter;
 use App\View\Concerns\HasThemeOptions;
 use Roots\Acorn\View\Composer;
 
@@ -54,6 +55,9 @@ class Archive extends Composer
      * Retrieve the featured posts for the current category archive.
      * Reads category_{id}_featured_post_1 and category_{id}_featured_post_2 from theme options.
      *
+     * Each post array also gets a `subcategories` key: the post's categories that are
+     * descendants of the current archive category (e.g. « Salé » on « Recettes »).
+     *
      * @return array<int, array<string, mixed>>
      */
     public function categoryFeaturedPosts(): array
@@ -74,7 +78,9 @@ class Archive extends Composer
         }
 
         return array_map(
-            fn(\WP_Post $post) => $post->to_array(),
+            fn(\WP_Post $post) => $post->to_array() + [
+                'subcategories' => $this->subcategoriesOf($post, $cat),
+            ],
             get_posts([
                 'post__in'    => $ids,
                 'post_type'   => 'post',
@@ -82,6 +88,77 @@ class Archive extends Composer
                 'orderby'     => 'post__in',
             ])
         );
+    }
+
+    /**
+     * Filter pills of the Recettes archive (« Toutes », « Salé », « Sucré »…).
+     * Empty on any other archive, so the view shows nothing.
+     *
+     * @return array<int, array{label: string, url: string, count: int, current: bool}>
+     */
+    public function recipeFilters(): array
+    {
+        $parent = RecipeFilter::parent();
+
+        if (! $parent || ! RecipeFilter::isActiveArchive()) {
+            return [];
+        }
+
+        $options = RecipeFilter::options();
+
+        if (empty($options)) {
+            return [];
+        }
+
+        // Base URL = first page of the archive, so changing filter resets pagination.
+        $base = get_category_link($parent);
+        $active = RecipeFilter::active();
+
+        $filters = [[
+            'label' => __('Toutes', 'nutritiono'),
+            'url' => $base,
+            // Distinct posts of Recettes + sub-categories (a post can be in both).
+            'count' => (int) (new \WP_Query([
+                'cat' => $parent->term_id,
+                'post_type' => 'post',
+                'post_status' => 'publish',
+                'posts_per_page' => 1,
+                'fields' => 'ids',
+            ]))->found_posts,
+            'current' => $active === null,
+        ]];
+
+        foreach ($options as $term) {
+            $filters[] = [
+                'label' => $term->name,
+                'url' => add_query_arg(RecipeFilter::QUERY_VAR, $term->slug, $base),
+                'count' => (int) $term->count,
+                'current' => $active?->term_id === $term->term_id,
+            ];
+        }
+
+        return $filters;
+    }
+
+    /**
+     * Name of the selected recipe filter, or '' when none (« Toutes »).
+     */
+    public function activeRecipeFilter(): string
+    {
+        return RecipeFilter::isActiveArchive() ? (RecipeFilter::active()?->name ?? '') : '';
+    }
+
+    /**
+     * Categories of a post that are descendants (any depth) of the given category.
+     *
+     * @return \WP_Term[]
+     */
+    private function subcategoriesOf(\WP_Post $post, \WP_Term $parent): array
+    {
+        return array_values(array_filter(
+            get_the_category($post->ID),
+            fn(\WP_Term $term) => cat_is_ancestor_of($parent, $term)
+        ));
     }
 
     /**

@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Admin\Settings;
 use App\Blocks\Disclaimer;
 use App\Blocks\Sommaire;
+use App\Support\RecipeFilter;
 use Roots\Acorn\Sage\SageServiceProvider;
 
 class ThemeServiceProvider extends SageServiceProvider
@@ -21,6 +22,7 @@ class ThemeServiceProvider extends SageServiceProvider
         $this->app->singleton(Settings::class);
         $this->app->singleton(Disclaimer::class);
         $this->app->singleton(Sommaire::class);
+        $this->app->singleton(RecipeFilter::class);
     }
 
     /**
@@ -35,5 +37,6 @@ class ThemeServiceProvider extends SageServiceProvider
         $this->app->make(Settings::class);
         $this->app->make(Disclaimer::class);
         $this->app->make(Sommaire::class);
+        $this->app->make(RecipeFilter::class);
     }
 }

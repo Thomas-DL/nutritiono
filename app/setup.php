@@ -78,6 +78,10 @@ add_action('after_setup_theme', function () {
     register_nav_menus([
         'primary_navigation' => __('Primary Navigation', 'nutritiono'),
         'secondary_navigation' => __('Secondary Navigation', 'nutritiono'),
+        'footer_navigation_column_1' => __('Footer Navigation Column 1', 'nutritiono'),
+        'footer_navigation_column_2' => __('Footer Navigation Column 2', 'nutritiono'),
+        'footer_navigation_column_3' => __('Footer Navigation Column 3', 'nutritiono'),
+        'footer_navigation_column_4' => __('Footer Navigation Column 4', 'nutritiono'),
     ]);
 
     /**

@@ -14,12 +14,38 @@
                 @endif
             </div>
 
+            {{-- Filtre par sous-catégorie : uniquement sur l'archive « Recettes » (App\Support\RecipeFilter) --}}
+            @php
+                $filters = $recipeFilters();
+                $activeFilter = $activeRecipeFilter();
+            @endphp
+            @if ($filters)
+                <nav class="mt-10 flex flex-wrap items-center gap-2"
+                    aria-label="{{ __('Filtrer les recettes', 'nutritiono') }}">
+                    @foreach ($filters as $filter)
+                        <a href="{{ esc_url($filter['url']) }}" @if ($filter['current']) aria-current="page" @endif
+                            class="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors {{ $filter['current'] ? 'border-primary bg-primary text-white' : 'border-black/10 text-black/70 hover:border-primary/30 hover:bg-primary/5 hover:text-primary' }}">
+                            {{ $filter['label'] }}
+                            <span
+                                class="rounded-full px-2 py-0.5 text-xs tabular-nums {{ $filter['current'] ? 'bg-white/20 text-white' : 'bg-black/5 text-black/50' }}">
+                                {{ $filter['count'] }}
+                            </span>
+                        </a>
+                    @endforeach
+                </nav>
+            @endif
+
             @if (!have_posts())
                 <x-alert type="warning" class="mt-12">
-                    {!! __('Aucun article trouvé dans cette catégorie.', 'nutritiono') !!}
+                    @if ($activeFilter)
+                        {{ sprintf(__('Aucune recette « %s » pour le moment.', 'nutritiono'), $activeFilter) }}
+                    @else
+                        {!! __('Aucun article trouvé dans cette catégorie.', 'nutritiono') !!}
+                    @endif
                 </x-alert>
             @else
-                @php $featuredItems = $categoryFeaturedPosts(); @endphp
+                {{-- Les articles à la une sont masqués quand un filtre est actif, pour ne lister que la sélection --}}
+                @php $featuredItems = $activeFilter ? [] : $categoryFeaturedPosts(); @endphp
                 @if (count($featuredItems) > 0)
                     <div class="mt-16 space-y-20 lg:mt-20">
                         @foreach ($featuredItems as $post)
@@ -45,7 +71,7 @@
 
                                 {{-- Content --}}
                                 <div class="flex flex-col justify-center">
-                                    <div class="flex items-center gap-x-4 text-xs">
+                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
                                         <time datetime="{{ get_the_date('c', $post['ID']) }}" class="text-gray-500">
                                             {{ get_the_date('d M Y', $post['ID']) }}
                                         </time>
@@ -55,6 +81,14 @@
                                                 {{ $firstCat->name }}
                                             </a>
                                         @endif
+                                        {{-- Sous-catégories de la catégorie courante (calculées dans le composer Archive) --}}
+                                        @foreach ($post['subcategories'] as $subcat)
+                                            @continue($firstCat && $subcat->term_id === $firstCat->term_id)
+                                            <a href="{{ esc_url(get_category_link($subcat->term_id)) }}"
+                                                class="relative z-10 rounded-full border border-black/10 px-3 py-1.5 font-medium text-black/60 transition-colors hover:border-primary/30 hover:text-primary">
+                                                {{ $subcat->name }}
+                                            </a>
+                                        @endforeach
                                     </div>
                                     <div class="group relative max-w-xl">
                                         <h3 class="mt-3 text-lg/6 font-semibold text-gray-900 group-hover:text-gray-600">
@@ -80,9 +114,7 @@
                     @endwhile
                 </div>
 
-                <div class="mt-12">
-                    {!! get_the_posts_navigation() !!}
-                </div>
+                <x-pagination class="mt-16" />
             @endif
 
         </div>

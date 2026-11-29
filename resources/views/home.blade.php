@@ -26,9 +26,7 @@
                     @endwhile
                 </div>
 
-                <div class="mt-12">
-                    {!! get_the_posts_navigation() !!}
-                </div>
+                <x-pagination class="mt-16" />
             @endif
 
         </div>

@@ -143,9 +143,10 @@ class Settings
     private function sanitizeStaticOptions(array $options, array $current): array
     {
         $urls = [
-            'main_logo', 'mobile_logo', 'default_post_image',
+            'main_logo', 'mobile_logo', 'default_post_image', 'not_found_background',
             'social_facebook', 'social_instagram', 'social_tiktok',
             'social_youtube', 'social_linkedin', 'social_pinterest', 'social_x',
+            'social_discord',
         ];
 
         $sanitized = [];

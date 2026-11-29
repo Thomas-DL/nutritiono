@@ -19,7 +19,10 @@
             {{ __('Skip to content', 'nutritiono') }}
         </a>
 
-        @include('layouts.navigation.header')
+        {{-- Rendered with view() instead of @include so the page's variables
+             (e.g. $recentPosts from the FrontPage composer) never override
+             the data of the Header / Footer composers. --}}
+        {!! view('layouts.navigation.header')->render() !!}
 
         <main id="main" class="main">
             <div class="mx-auto max-w-7xl px-6 pt-6 lg:px-8">
@@ -34,7 +37,7 @@
             </aside>
         @endif
 
-        @include('layouts.navigation.footer')
+        {!! view('layouts.navigation.footer')->render() !!}
     </div>
 
     @php(do_action('get_footer'))

@@ -12,6 +12,7 @@
             ['key' => 'social_linkedin',  'label' => 'LinkedIn',      'description' => 'Lien vers votre profil LinkedIn',      'placeholder' => 'https://linkedin.com/in/...'],
             ['key' => 'social_pinterest', 'label' => 'Pinterest',     'description' => 'Lien vers votre compte Pinterest',     'placeholder' => 'https://pinterest.com/...'],
             ['key' => 'social_x',         'label' => 'X (Twitter)',   'description' => 'Lien vers votre compte X (Twitter)',   'placeholder' => 'https://x.com/...'],
+            ['key' => 'social_discord',   'label' => 'Discord',       'description' => 'Lien d’invitation vers votre serveur Discord', 'placeholder' => 'https://discord.gg/...'],
         ];
     @endphp
 
